@@ -1,0 +1,1437 @@
+/* ─────────────────────────────────────────────
+   GATHER — GLOBAL STYLESHEET
+   ───────────────────────────────────────────── */
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+}
+
+::selection {
+  background: rgba(212, 183, 112, 0.25);
+}
+
+/* ─────────────────────────────────────────────
+   NAVBAR
+   ───────────────────────────────────────────── */
+
+.g-nav-link {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  padding: 8px 18px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.28s;
+  white-space: nowrap;
+}
+
+.g-nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  right: 50%;
+  height: 1px;
+  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.g-nav-link::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.26s,
+              transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.g-nav-link:hover::before,
+.g-nav-link.active::before {
+  left: 8%;
+  right: 8%;
+}
+
+.g-nav-link:hover::after,
+.g-nav-link.active::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Logo ── */
+.g-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  position: relative;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.g-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Search pill ── */
+.g-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 2px;
+  padding: 7px 13px;
+  transition: all 0.24s;
+  cursor: text;
+}
+
+.g-search-pill input {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  width: 100px;
+  transition: width 0.24s;
+}
+
+.g-search-pill:focus-within input {
+  width: 140px;
+}
+
+/* ── Icon button ── */
+.g-icon-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+/* ── Sign-in button ── */
+.g-btn-signin {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  padding: 9px 22px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.18s, transform 0.18s;
+  flex-shrink: 0;
+}
+
+.g-btn-signin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.g-btn-signin:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ── Profile button ── */
+.g-btn-profile {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: none;
+  border-radius: 2px;
+  padding: 8px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+/* ── Navbar pill container ── */
+.g-navbar-pill {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9px 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  width: calc(100% - 48px);
+  max-width: 760px;
+  box-sizing: border-box;
+  font-family: 'Jost', sans-serif;
+  transition: background 0.3s, border-radius 0.3s;
+}
+
+.g-navbar-pill.rounded {
+  border-radius: 9999px;
+}
+
+.g-navbar-pill.open {
+  border-radius: 14px;
+}
+
+/* ── Navbar top row ── */
+.g-navbar-top-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+
+/* ── Navbar logo block ── */
+.g-navbar-logo {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  margin-right: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.g-navbar-logo span {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── Desktop nav ── */
+.g-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.g-desktop-nav button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 8px;
+  font-size: 13px;
+  font-family: 'Jost', sans-serif;
+  display: flex;
+  align-items: center;
+}
+
+.g-nav-flip-wrapper {
+  overflow: hidden;
+  height: 18px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.g-nav-flip-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s ease-out;
+}
+
+.g-nav-flip-inner:hover {
+  transform: translateY(-50%);
+}
+
+.g-nav-flip-label {
+  white-space: nowrap;
+  display: block;
+  height: 18px;
+  line-height: 18px;
+}
+
+/* ── Right controls ── */
+.g-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ── Desktop search ── */
+.g-desktop-search {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 9999px;
+  padding: 4px 10px;
+  height: 28px;
+}
+
+.g-desktop-search input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  width: 80px;
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── Vertical rule ── */
+.g-vr {
+  width: 1px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Cart badge ── */
+.g-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── Auth desktop ── */
+.g-auth-desktop {
+  display: flex;
+}
+
+.g-auth-enter-btn {
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Jost', sans-serif;
+}
+
+.g-auth-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  font-size: 12px;
+  background: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Jost', sans-serif;
+  transition: color 0.2s;
+}
+
+/* ── Hamburger ── */
+.g-hamburger-btn {
+  background: none;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: none !important;
+}
+
+/* ── Mobile panel ── */
+.g-mobile-panel {
+  width: 100%;
+  overflow: hidden;
+  transition: max-height 0.32s ease, opacity 0.28s ease;
+}
+
+.g-mobile-panel.open {
+  padding-top: 12px;
+}
+
+.g-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.g-mobile-nav button {
+  background: none;
+  border: none;
+  padding: 10px 4px;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+}
+
+.g-mobile-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.g-mobile-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  padding: 6px 12px;
+  flex: 1;
+}
+
+.g-mobile-search input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  width: 100%;
+  font-family: 'Jost', sans-serif;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — MOBILE
+   ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .g-desktop-nav    { display: none !important; }
+  .g-desktop-search { display: none !important; }
+  .g-auth-desktop   { display: none !important; }
+  .g-vr             { display: none !important; }
+  .g-hamburger-btn  { display: flex !important; }
+}
+
+/* ─────────────────────────────────────────────
+   AUTH MODAL
+   ───────────────────────────────────────────── */
+
+.g-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+}
+
+.g-modal-box {
+  border-radius: 12px;
+  padding: 32px 32px 28px;
+  width: 100%;
+  max-width: 400px;
+  font-family: 'Jost', sans-serif;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.g-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.g-modal-logo-bar {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  margin-bottom: 6px;
+}
+
+.g-modal-logo-bar span {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.g-modal-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+
+.g-modal-subtitle {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.g-modal-close-btn {
+  background: none;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+/* ── Tabs ── */
+.g-modal-tabs {
+  display: flex;
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 22px;
+}
+
+.g-modal-tab {
+  flex: 1;
+  border-radius: 6px;
+  padding: 7px 0;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+/* ── Fields ── */
+.g-modal-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g-modal-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  padding: 0 12px;
+  height: 44px;
+  transition: border-color 0.2s;
+}
+
+.g-modal-input-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 13px;
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── Role picker ── */
+.g-role-picker-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  margin-top: 2px;
+}
+
+.g-role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.g-role-card {
+  border-radius: 8px;
+  padding: 14px 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.g-role-card-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.g-role-card-desc {
+  font-size: 11px;
+}
+
+/* ── Submit button ── */
+.g-modal-submit {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 0;
+  font-family: 'Jost', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: opacity 0.18s;
+  width: 100%;
+}
+
+.g-modal-submit:hover {
+  opacity: 0.88;
+}
+
+/* ── Divider ── */
+.g-modal-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.g-modal-divider-line {
+  flex: 1;
+  height: 1px;
+}
+
+.g-modal-divider-text {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+/* ── Social buttons ── */
+.g-social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.g-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  background: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'Jost', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+/* ── Footer text ── */
+.g-modal-footer {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.g-modal-footer-switch {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.g-modal-demo-hint {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-top: 0;
+}
+
+/* ─────────────────────────────────────────────
+   WATCH DEMO MODAL
+   ───────────────────────────────────────────── */
+
+.g-demo-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.80);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(18px);
+  padding: 20px;
+}
+
+.g-demo-box {
+  border-radius: 6px;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow: hidden;
+  font-family: 'Jost', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.g-demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px 18px;
+  flex-shrink: 0;
+}
+
+.g-demo-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.g-demo-header-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.g-demo-header-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.g-demo-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px;
+}
+
+.g-demo-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Step sidebar ── */
+.g-demo-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+.g-demo-step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.g-demo-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.g-demo-step-label {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+/* ── Content panel ── */
+.g-demo-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.g-demo-content-inner {
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.g-demo-content-inner.animating {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.g-demo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 2px;
+  padding: 4px 12px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.g-demo-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.g-demo-body-text {
+  font-size: 13px;
+  line-height: 1.85;
+  max-width: 380px;
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.g-demo-preview-box {
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 4px;
+}
+
+.g-demo-preview-label {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ── Nav buttons ── */
+.g-demo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.g-demo-prev-btn {
+  background: none;
+  border-radius: 2px;
+  padding: 9px 20px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.g-demo-prev-btn:disabled {
+  cursor: default;
+}
+
+.g-demo-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.g-demo-dot {
+  height: 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.g-demo-dot.active {
+  width: 18px;
+}
+
+.g-demo-dot.inactive {
+  width: 6px;
+}
+
+.g-demo-next-btn {
+  border: none;
+  border-radius: 2px;
+  padding: 9px 22px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+
+.g-demo-next-btn:hover {
+  opacity: 0.85;
+}
+
+/* ─────────────────────────────────────────────
+   DEMO VISUAL MOCKUPS
+   ───────────────────────────────────────────── */
+
+.g-visual-base-card {
+  border-radius: 3px;
+  padding: 14px 16px;
+  font-family: 'Jost', sans-serif;
+}
+
+.g-visual-section-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.g-visual-field-label {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.g-visual-field-value {
+  border-radius: 2px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+.g-visual-role-grid {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.g-visual-role-card {
+  flex: 1;
+  border-radius: 2px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.g-visual-submit-bar {
+  margin-top: 10px;
+  border-radius: 2px;
+  padding: 9px 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #050402;
+}
+
+.g-visual-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.g-visual-avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.g-visual-store-name {
+  font-size: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+.g-visual-store-url {
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.g-visual-description-box {
+  border-radius: 2px;
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.g-visual-color-swatches {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.g-visual-color-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.g-visual-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.g-visual-product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 3px;
+  padding: 14px 16px;
+  font-family: 'Jost', sans-serif;
+}
+
+.g-visual-product-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.g-visual-product-name {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.g-visual-product-price {
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.g-visual-product-badge {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  padding: 3px 7px;
+}
+
+.g-visual-add-product {
+  border-radius: 2px;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 11px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+}
+
+.g-visual-orders-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.g-visual-order-row {
+  display: flex;
+  align-items: center;
+  padding: 9px 0;
+  gap: 8px;
+}
+
+.g-visual-order-id {
+  font-size: 9px;
+  width: 36px;
+  flex-shrink: 0;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.g-visual-order-item {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.g-visual-order-buyer {
+  font-size: 9px;
+}
+
+.g-visual-order-status {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.g-visual-order-amount {
+  font-size: 10px;
+  font-weight: 600;
+  width: 34px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.g-visual-stats-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.g-visual-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.g-visual-stat-card {
+  border-radius: 2px;
+  padding: 10px 10px 8px;
+}
+
+.g-visual-stat-card-label {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.g-visual-stat-card-value {
+  font-size: 16px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.g-visual-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 48px;
+}
+
+.g-visual-bar {
+  flex: 1;
+  border-radius: 1px 1px 0 0;
+  opacity: 0.8;
+}
+
+/* ─────────────────────────────────────────────
+   HOME PAGES — SHARED
+   ───────────────────────────────────────────── */
+
+.g-home-wrapper {
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── Hero section ── */
+.g-hero-section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.g-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+}
+
+/* ── Tag pill ── */
+.g-tag-pill {
+  display: inline-block;
+  border-radius: 2px;
+  padding: 5px 18px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+/* ── Heading ── */
+.g-hero-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-weight: 300;
+  line-height: 1.08;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+.g-hero-heading em {
+  font-style: italic;
+}
+
+/* ── Subtext ── */
+.g-hero-subtext {
+  font-size: 14px;
+  max-width: 420px;
+  margin: 0 auto 40px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  font-weight: 300;
+}
+
+/* ── CTA buttons row ── */
+.g-hero-cta-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.g-btn-primary {
+  border: none;
+  border-radius: 2px;
+  padding: 12px 32px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.g-btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.g-btn-secondary {
+  background: none;
+  border-radius: 2px;
+  padding: 12px 28px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* ── User home — left-aligned hero ── */
+.g-user-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px;
+  max-width: 600px;
+}
+
+.g-user-welcome-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.g-user-welcome-bar {
+  width: 28px;
+  height: 1px;
+}
+
+.g-user-welcome-text {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.g-user-hero-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.g-user-hero-heading em {
+  font-style: italic;
+}
+
+.g-user-hero-subtext {
+  font-size: 14px;
+  max-width: 400px;
+  line-height: 1.85;
+  margin-bottom: 36px;
+  letter-spacing: 0.02em;
+  font-weight: 300;
+}
+
+.g-user-cta-row {
+  display: flex;
+  gap: 12px;
+}
+
+/* ── Admin home ── */
+.g-admin-hero-section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 48px;
+}
+
+.g-admin-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px;
+}
+
+.g-admin-terminal-label {
+  font-size: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.22em;
+  margin-bottom: 14px;
+}
+
+.g-admin-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+
+.g-admin-heading em {
+  font-style: italic;
+}
+
+.g-admin-subtext {
+  font-size: 13px;
+  max-width: 400px;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  font-weight: 300;
+}
+
+.g-admin-trust-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.g-admin-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.g-admin-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  position: relative;
+}
+
+.g-admin-trust-divider {
+  width: 1px;
+  height: 32px;
+}
+
+.g-admin-trust-text {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.g-admin-watch-btn {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border-radius: 2px;
+  padding: 11px 26px;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   THREE.JS CANVAS SCENES
+   ───────────────────────────────────────────── */
+
+.g-scene-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.g-scene-canvas-fill {
+  position: fixed;
+  top: 0;
+  left: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* ─────────────────────────────────────────────
+   APP ROOT
+   ───────────────────────────────────────────── */
+
+.g-app-root {
+  min-height: 100vh;
+  transition: background 0.5s, color 0.5s;
+}
+
+.g-page-wrapper {
+  padding-top: 68px;
+}
