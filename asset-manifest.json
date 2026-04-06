@@ -1,0 +1,32 @@
+{
+  "files": {
+    "main.css": "/ISD_project/static/css/main.0fe31b49.css",
+    "main.js": "/ISD_project/static/js/main.23499a85.js",
+    "static/js/453.918b6476.chunk.js": "/ISD_project/static/js/453.918b6476.chunk.js",
+    "static/media/1775411748675.png": "/ISD_project/static/media/1775411748675.b2f12d405211673785cf.png",
+    "static/media/1775411029543.jpg": "/ISD_project/static/media/1775411029543.a7719cab965f5151058b.jpg",
+    "static/media/1775411748692.webp": "/ISD_project/static/media/1775411748692.bf16c1bff66caca22d70.webp",
+    "static/media/1775411029534.jpg": "/ISD_project/static/media/1775411029534.892caf33ba03f7de40bc.jpg",
+    "static/media/1775411029520.png": "/ISD_project/static/media/1775411029520.822a3700268080179d9d.png",
+    "static/media/product2.jpg": "/ISD_project/static/media/product2.c24625675479bf2e64c0.jpg",
+    "static/media/1775411748683.jpg": "/ISD_project/static/media/1775411748683.8994aace6388c624e47b.jpg",
+    "static/media/store2.jpg": "/ISD_project/static/media/store2.2e6c67d75f2bf535a865.jpg",
+    "static/media/sushi.jpg": "/ISD_project/static/media/sushi.15a4a9010e7b25181dcc.jpg",
+    "static/media/stores.jpg": "/ISD_project/static/media/stores.5186379dc528f090324f.jpg",
+    "static/media/product1.jpg": "/ISD_project/static/media/product1.62cb67eb79673fd15aa8.jpg",
+    "static/media/store1.jpg": "/ISD_project/static/media/store1.dca70298138f07b83094.jpg",
+    "static/media/product3.jpg": "/ISD_project/static/media/product3.19db76cb6289226555c3.jpg",
+    "static/media/store3.jpg": "/ISD_project/static/media/store3.44740df2be818185d1c2.jpg",
+    "static/media/ardu.jpg": "/ISD_project/static/media/ardu.cafc6bb72183d5558ff6.jpg",
+    "static/media/makup.jpg": "/ISD_project/static/media/makup.1d909d49920226572b93.jpg",
+    "static/media/stores3.jpg": "/ISD_project/static/media/stores3.ace522c8e2563cc5a24a.jpg",
+    "index.html": "/ISD_project/index.html",
+    "main.0fe31b49.css.map": "/ISD_project/static/css/main.0fe31b49.css.map",
+    "main.23499a85.js.map": "/ISD_project/static/js/main.23499a85.js.map",
+    "453.918b6476.chunk.js.map": "/ISD_project/static/js/453.918b6476.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.0fe31b49.css",
+    "static/js/main.23499a85.js"
+  ]
+}
